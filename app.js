@@ -39,7 +39,7 @@ app.use("/uploads", (req, res, next) => {
   });
 }, express.static(uploadDir));
 
-const BACKEND_URL = () => process.env.PUBLIC_BACKEND_URL || process.env.BACKEND_URL || "http://localhost:5013";
+const BACKEND_URL = () => process.env.PUBLIC_BACKEND_URL || process.env.BACKEND_URL;
 function canViewGrievance(grievance, user) {
   return user?.role === "full-admin" || hasPermission(user,"grievances.view") ||
     (hasPermission(user,"grievances.manage_assigned") && Boolean(grievance.assignedReporterId && grievance.assignedReporterId === user?.id)) ||
